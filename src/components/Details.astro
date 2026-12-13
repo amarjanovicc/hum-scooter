@@ -1,0 +1,29 @@
+---
+import Scooter from './Scooter.astro';
+import SectionHead from './SectionHead.astro';
+import { DETAILS } from '../data/content';
+---
+
+<section aria-labelledby="details-title" class="pb-20 md:pb-28">
+  <div class="container-page">
+    <SectionHead id="details-title" title={DETAILS.title} body={DETAILS.body} />
+    <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {DETAILS.items.map((item, i) => (
+        <li
+          class:list={[
+            'relative overflow-hidden rounded-card bg-mist',
+            i % 2 === 1 && 'lg:translate-y-10',
+          ]}
+          data-reveal
+        >
+          <p class="absolute top-4 left-5 text-sm font-semibold">{item.label}</p>
+          <Scooter
+            class="paint-brick aspect-square w-full p-4 pt-10"
+            viewBox={item.viewBox}
+            shadow={false}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

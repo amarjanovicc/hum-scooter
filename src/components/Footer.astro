@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { FOOTER, NAV } from '../data/content';
+---
+
+<footer class="bg-night text-white">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-[1.3fr_2fr]">
+    <div>
+      <Logo class="[--logo-wave:var(--color-night)]" />
+      <p class="mt-5 max-w-xs text-night-soft">
+        Electric scooters for the short trip. Drawn, written and built as a concept.
+      </p>
+      <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+      {FOOTER.columns.map((col) => (
+        <div>
+          <h2 class="text-sm font-semibold tracking-[0.15em] uppercase">{col.title}</h2>
+          <ul class="mt-4 grid gap-2.5 text-night-soft">
+            {col.links.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-page grid gap-2 py-6 text-sm text-night-soft">
+      <p>{FOOTER.disclaimer}</p>
+      <p>{FOOTER.credit}</p>
+    </div>
+  </div>
+</footer>

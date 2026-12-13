@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/outfit';
+
+/*
+ * Hum design tokens. A white product-catalogue page: near-black type, soft grey panels and
+ * one rounded geometric family. Colour comes only from the scooter paint (the four finishes).
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-mist: #f3f3f1; /* light panels */
+  --color-fog: #e7e7e3; /* hairlines, card borders */
+  --color-ink: #18181b; /* text, buttons */
+  --color-muted: #5c5c63; /* secondary text on paper (AA, 6.4:1) */
+  --color-night: #232326; /* footer */
+  --color-night-soft: #b9b9c0; /* secondary text on night (AA) */
+
+  --color-graphite: #2b2c30;
+  --color-fjord: #2f6f78;
+  --color-moss: #4d7a3c;
+  --color-brick: #a8402f;
+
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  .bg-night :focus-visible,
+  .bg-ink :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Huge outlined numerals and words used as decoration. */
+@utility outline-type {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-fog);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s var(--ease-out-expo);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Scooter paint. Every scooter SVG reads --body, so a parent can repaint it. */
+.paint-graphite {
+  --body: var(--color-graphite);
+}
+.paint-fjord {
+  --body: var(--color-fjord);
+}
+.paint-moss {
+  --body: var(--color-moss);
+}
+.paint-brick {
+  --body: var(--color-brick);
+}
+
+/* Colour picker works without JS: the checked radio repaints the stage via :has(). */
+.colour-stage:has(#c-graphite:checked) {
+  --body: var(--color-graphite);
+  --tint: color-mix(in oklab, var(--color-graphite) 8%, white);
+}
+.colour-stage:has(#c-fjord:checked) {
+  --body: var(--color-fjord);
+  --tint: color-mix(in oklab, var(--color-fjord) 10%, white);
+}
+.colour-stage:has(#c-moss:checked) {
+  --body: var(--color-moss);
+  --tint: color-mix(in oklab, var(--color-moss) 10%, white);
+}
+.colour-stage:has(#c-brick:checked) {
+  --body: var(--color-brick);
+  --tint: color-mix(in oklab, var(--color-brick) 9%, white);
+}
+.colour-stage [data-name] {
+  display: none;
+}
+.colour-stage:has(#c-graphite:checked) [data-name='graphite'],
+.colour-stage:has(#c-fjord:checked) [data-name='fjord'],
+.colour-stage:has(#c-moss:checked) [data-name='moss'],
+.colour-stage:has(#c-brick:checked) [data-name='brick'] {
+  display: block;
+}
+.colour-stage svg [data-paint] {
+  transition: fill 0.5s var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .colour-stage svg [data-paint] {
+    transition: none;
+  }
+}
+
+/* Hero entrance: hidden only when motion is allowed and JS is running (html.motion). */
+.motion [data-hero] {
+  opacity: 0;
+}
+.motion [data-reveal] {
+  opacity: 0;
+}
+
+/* Mobile menu popover. */
+#menu:popover-open {
+  display: flex;
+}
+#menu {
+  inset: 4.5rem 1rem auto auto;
+  margin: 0;
+}

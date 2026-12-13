@@ -1,0 +1,43 @@
+---
+import Scooter from './Scooter.astro';
+import { SIGNUP } from '../data/content';
+---
+
+<section id="signup" aria-labelledby="signup-title" class="py-20 md:py-28">
+  <div class="container-page">
+    <div class="mx-auto max-w-xl text-center" data-reveal>
+      <h2 id="signup-title" class="text-[clamp(2rem,4.5vw,3rem)] font-semibold tracking-tight">
+        {SIGNUP.title}
+      </h2>
+      <p class="mt-4 text-lg text-muted">{SIGNUP.body}</p>
+
+      <form class="mt-8 flex flex-col gap-3 sm:flex-row" data-signup novalidate>
+        <label for="email" class="sr-only">
+          {SIGNUP.label}
+        </label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder={SIGNUP.placeholder}
+          class="min-h-13 grow rounded-full border border-fog bg-white px-6 text-lg outline-offset-2 placeholder:text-muted/70 aria-invalid:border-brick"
+          aria-describedby="signup-status"
+        />
+        <button type="submit" class="btn min-h-13 bg-ink text-white hover:bg-black">
+          {SIGNUP.button}
+        </button>
+      </form>
+      <p
+        id="signup-status"
+        class="mt-4 min-h-7 text-muted"
+        aria-live="polite"
+        data-done={SIGNUP.done}
+      ></p>
+    </div>
+  </div>
+  <div class="pointer-events-none mt-6 overflow-hidden" aria-hidden="true">
+    <Scooter class="paint-graphite mx-auto aspect-[820/480] w-[min(34rem,90vw)] opacity-90" />
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import { NAV, HERO } from '../data/content';
+---
+
+<header class="sticky top-0 z-40 border-b border-fog/70 bg-white/85 backdrop-blur-md">
+  <div class="container-page flex h-18 items-center justify-between gap-6">
+    <a href="#top" class="-m-2 rounded-full p-2" aria-label="Hum, back to top">
+      <Logo />
+    </a>
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="inline-flex min-h-11 items-center rounded-full px-4 text-[0.95rem] text-muted transition-colors hover:bg-mist hover:text-ink"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href="#signup" class="btn hidden bg-ink text-white hover:bg-black sm:inline-flex">
+        {HERO.primary}
+      </a>
+      <button
+        type="button"
+        popovertarget="menu"
+        class="inline-flex size-12 items-center justify-center rounded-full border border-fog md:hidden"
+        aria-label="Open menu"
+      >
+        <svg viewBox="0 0 24 24" class="size-5" aria-hidden="true" focusable="false">
+          <path
+            d="M4 8h16M4 16h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="menu"
+    popover
+    aria-label="Mobile"
+    class="w-[min(18rem,calc(100vw-2rem))] flex-col gap-1 rounded-card border border-fog bg-white p-3 text-ink shadow-xl"
+  >
+    {NAV.map((item) => (
+      <a href={item.href} class="flex min-h-12 items-center rounded-xl px-4 text-lg hover:bg-mist">
+        {item.label}
+      </a>
+    ))}
+    <a href="#signup" class="btn mt-2 bg-ink text-white">
+      {HERO.primary}
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,36 @@
+---
+import SectionHead from './SectionHead.astro';
+import { RIDERS } from '../data/content';
+---
+
+<section id="riders" aria-labelledby="riders-title" class="bg-mist py-20 md:py-28">
+  <div class="container-page">
+    <SectionHead id="riders-title" title={RIDERS.title} body={RIDERS.body} />
+    <ul class="-mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+      {RIDERS.quotes.map((q) => (
+        <li
+          class="flex w-[85%] shrink-0 snap-center flex-col rounded-card bg-white p-7 shadow-[0_14px_40px_-24px_rgb(0_0_0/0.3)] md:w-auto"
+          data-reveal
+        >
+          <figure class="flex h-full flex-col">
+            <blockquote class="grow text-lg leading-relaxed">
+              <p>“{q.text}”</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span
+                class="flex size-11 items-center justify-center rounded-full bg-ink font-semibold text-white"
+                aria-hidden="true"
+              >
+                {q.name[0]}
+              </span>
+              <span>
+                <span class="block font-semibold">{q.name}</span>
+                <span class="block text-sm text-muted">Pilot rider, {q.place}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

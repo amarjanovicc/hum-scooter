@@ -1,0 +1,128 @@
+---
+/**
+ * The Hum One, drawn by hand as SVG (side view, facing right). Painted parts read the CSS
+ * custom property --body, so any ancestor can repaint it. Pass a smaller viewBox to crop a detail.
+ */
+interface Props {
+  class?: string;
+  /** Accessible name. Omit for decorative copies. */
+  label?: string;
+  viewBox?: string;
+  /** Adds the ground shadow. */
+  shadow?: boolean;
+}
+const { class: className, label, viewBox = '0 0 820 480', shadow = true } = Astro.props;
+const paint = 'fill: var(--body, #2b2c30)';
+---
+
+<svg
+  class={className}
+  viewBox={viewBox}
+  xmlns="http://www.w3.org/2000/svg"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {shadow && <ellipse cx="420" cy="458" rx="320" ry="11" fill="#000" opacity="0.09" />}
+
+  <!-- Fenders sit behind the body. -->
+  <path
+    d="M89 344A112 112 0 0 1 292 296"
+    fill="none"
+    stroke-width="16"
+    stroke-linecap="round"
+    style="stroke: var(--body, #2b2c30)"
+    data-paint
+  />
+  <path
+    d="M563 304A112 112 0 0 1 746 288"
+    fill="none"
+    stroke-width="16"
+    stroke-linecap="round"
+    style="stroke: var(--body, #2b2c30)"
+    data-paint
+  />
+
+  {[200, 660].map((cx) => (
+    <g class="wheel" data-wheel>
+      <circle cx={cx} cy="360" r="96" fill="#19191b" />
+      <circle
+        cx={cx}
+        cy="360"
+        r="89"
+        fill="none"
+        stroke="#2d2d31"
+        stroke-width="6"
+        stroke-dasharray="9 7"
+      />
+      <circle cx={cx} cy="360" r="70" fill="#242427" />
+      <circle cx={cx} cy="360" r="56" fill="#d3d4d7" />
+      <circle cx={cx} cy="360" r="46" fill="#b7b8bc" />
+      {[0, 72, 144, 216, 288].map((a) => (
+        <circle
+          cx={cx + 31 * Math.cos((a * Math.PI) / 180)}
+          cy={360 + 31 * Math.sin((a * Math.PI) / 180)}
+          r="8"
+          fill="#8e8f94"
+        />
+      ))}
+      <circle cx={cx} cy="360" r="15" fill="#5d5e63" />
+    </g>
+  ))}
+
+  <!-- Swing arm and fork. -->
+  <path d="M200 360L322 342" stroke="#3a3b40" stroke-width="14" stroke-linecap="round" />
+  <path d="M584 212L660 360" stroke="#3a3b40" stroke-width="14" stroke-linecap="round" />
+  <circle cx="660" cy="360" r="12" fill="#5d5e63" />
+
+  <!-- Steering column and bars. -->
+  <path
+    d="M588 212L526 92"
+    stroke-width="18"
+    stroke-linecap="round"
+    style="stroke: var(--body, #2b2c30)"
+    data-paint
+  />
+  <path
+    d="M530 84C512 76 494 70 470 72M528 84C548 78 566 70 580 58"
+    fill="none"
+    stroke="#26262a"
+    stroke-width="9"
+    stroke-linecap="round"
+  />
+  <path d="M468 72L490 71" stroke="#111" stroke-width="15" stroke-linecap="round" />
+  <circle cx="574" cy="150" r="21" fill="#f6f6f2" stroke="#26262a" stroke-width="6" />
+  <circle cx="574" cy="150" r="9" fill="#fff" />
+
+  <!-- Body shell, deck and neck. -->
+  <path
+    d="M66 262C64 236 86 218 122 216L362 220C398 222 414 246 404 276L392 312L500 312C520 312 532 302 538 288L566 196L598 204L566 300C556 340 536 368 500 368L344 368C320 368 306 352 300 330C290 300 260 278 210 278L100 282C80 283 67 276 66 262Z"
+    style={paint}
+    data-paint
+  />
+  <path
+    d="M126 230L360 234"
+    stroke="#fff"
+    stroke-opacity="0.22"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path d="M396 320L524 320" stroke="#000" stroke-opacity="0.18" stroke-width="3" />
+  <text
+    x="190"
+    y="266"
+    fill="#fff"
+    fill-opacity="0.85"
+    font-size="24"
+    font-weight="600"
+    letter-spacing="1"
+  >
+    hum
+  </text>
+  <rect x="58" y="238" width="12" height="20" rx="4" fill="#d6452f" />
+
+  <!-- Seat. -->
+  <path d="M112 216C110 194 128 182 154 182L322 186C350 187 366 202 362 220Z" fill="#1b1b1e" />
+  <path d="M142 198L330 202" stroke="#38383d" stroke-width="2" stroke-dasharray="6 5" />
+</svg>

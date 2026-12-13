@@ -1,0 +1,57 @@
+---
+import Scooter from './Scooter.astro';
+import SectionHead from './SectionHead.astro';
+import { COLOURS } from '../data/content';
+---
+
+<section id="colours" aria-labelledby="colours-title" class="pt-10 pb-20 md:pt-16 md:pb-28">
+  <div class="container-page">
+    <SectionHead id="colours-title" title={COLOURS.title} body={COLOURS.body} />
+  </div>
+
+  <div class="colour-stage mt-14 bg-[var(--tint)] transition-colors duration-500">
+    <div class="container-page pt-10 pb-12">
+      <div class="relative mx-auto max-w-3xl">
+        <Scooter class="aspect-[820/480] w-full" label="Hum One in the selected finish" />
+      </div>
+
+      <div class="mx-auto mt-6 min-h-14 max-w-md text-center" aria-live="polite">
+        {COLOURS.options.map((c) => (
+          <p data-name={c.id}>
+            <span class="font-semibold">{c.name}.</span> <span class="text-muted">{c.note}</span>
+          </p>
+        ))}
+      </div>
+
+      <fieldset class="mt-6">
+        <legend class="sr-only">Pick a finish</legend>
+        <div class="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+          {COLOURS.options.map((c, i) => (
+            <label
+              class:list={[
+                `paint-${c.id}`,
+                'group relative flex aspect-[5/4] cursor-pointer flex-col justify-between overflow-hidden rounded-2xl bg-[var(--body)] p-4 text-white ring-ink ring-offset-4 ring-offset-[var(--tint)] transition-shadow has-checked:ring-2 has-focus-visible:ring-2',
+              ]}
+            >
+              <input
+                type="radio"
+                name="colour"
+                id={`c-${c.id}`}
+                value={c.id}
+                class="sr-only"
+                checked={i === 0}
+              />
+              <span class="text-sm font-semibold">{c.name}</span>
+              <span
+                class="self-end text-5xl leading-none font-bold text-white/30 tabular-nums"
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>

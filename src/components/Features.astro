@@ -1,0 +1,28 @@
+---
+import Scooter from './Scooter.astro';
+import SectionHead from './SectionHead.astro';
+import Check from './Check.astro';
+import { FEATURES } from '../data/content';
+---
+
+<section id="specs" aria-labelledby="specs-title" class="py-20 md:py-28">
+  <div class="container-page">
+    <SectionHead id="specs-title" title={FEATURES.title} body={FEATURES.body} />
+    <div class="mt-14 grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div class="rounded-card bg-mist p-6 md:p-10" data-reveal>
+        <Scooter
+          class="paint-fjord aspect-[820/480] w-full"
+          label="Hum One in Fjord teal, side view"
+        />
+      </div>
+      <ul class="grid gap-5">
+        {FEATURES.items.map((item) => (
+          <li class="flex gap-4 text-lg" data-reveal>
+            <Check />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+import Scooter from './Scooter.astro';
+import { HERO } from '../data/content';
+---
+
+<section id="top" class="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24">
+  <div class="container-page grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-6">
+    <div class="relative z-10 max-w-xl">
+      <p class="text-sm font-medium tracking-[0.2em] text-muted uppercase" data-hero>
+        {HERO.eyebrow}
+      </p>
+      <h1 class="mt-5 text-[clamp(2.75rem,8vw,5.5rem)] leading-[0.95] tracking-tight uppercase">
+        <span class="block font-light" data-hero>
+          {HERO.lineLight}
+        </span>
+        <span class="block font-bold" data-hero>
+          {HERO.lineBold}
+        </span>
+      </h1>
+      <span class="mt-8 block h-0.5 w-24 bg-ink" aria-hidden="true" data-hero></span>
+      <p class="mt-8 max-w-md text-lg leading-relaxed text-muted" data-hero>
+        {HERO.body}
+      </p>
+      <div class="mt-9 flex flex-wrap items-center gap-3" data-hero>
+        <a href="#signup" class="btn bg-ink text-white hover:bg-black">
+          {HERO.primary}
+          <svg viewBox="0 0 20 20" class="size-4" aria-hidden="true" focusable="false">
+            <path
+              d="M4 10h11m-4-5 5 5-5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            ></path>
+          </svg>
+        </a>
+        <a href="#specs" class="btn border border-fog hover:border-ink">
+          {HERO.secondary}
+        </a>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div
+        class="absolute inset-y-[6%] right-[-30%] left-[12%] rounded-l-[12rem] bg-mist lg:right-[-40%]"
+        aria-hidden="true"
+      ></div>
+      <p
+        class="outline-type absolute -top-[0.12em] right-0 text-[clamp(6rem,22vw,15rem)] select-none"
+        aria-hidden="true"
+      >
+        One
+      </p>
+      <div class="relative aspect-[820/480]" data-hero-scooter>
+        <Scooter
+          class="paint-graphite absolute inset-0 size-full"
+          label="Hum One electric scooter in Graphite, side view"
+        />
+      </div>
+    </div>
+  </div>
+</section>
