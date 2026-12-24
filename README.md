@@ -1,5 +1,9 @@
 # Hum One
 
+**[Open the site](https://hum-scooter.vercel.app)** · [Case study](https://shaghi.com/en/projects/hum-scooter)
+
+![The top of the Hum One page](docs/screenshot.jpg)
+
 Concept landing page for an invented electric scooter brand, built as a portfolio piece.
 Hum is not a real company and Hum One is not a real product.
 
